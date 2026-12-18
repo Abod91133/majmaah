@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>رحلة المجمعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@700&display=swap">
+<style>
+:root{--bg:#EDE6DA;--surface:#FAF6F0;--sunk:#E4D9C9;--line:#DCCDB8;--ink:#2A1A12;--muted:#76604F;--rust:#B5532B;--rust-soft:#F1DACB;--sign:#0B6B3A;--scrub:#6F7A4C;--scrub-soft:#E1E5D0;--r:16px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.hero{background:linear-gradient(170deg,#E9B98C 0%,#D9844F 45%,#B5532B 100%);color:#2A1A12;padding:28px 0 24px}
+.eyebrow{margin:0;font-size:13px;font-weight:700;color:#5B4536}
+h1{font-family:"Aref Ruqaa",serif;font-size:clamp(44px,13vw,80px);line-height:1.2;margin:.1em 0 0}
+.dates{font-weight:600}
+.sign{display:inline-flex;flex-direction:column;margin-top:18px;background:var(--sign);color:#fff;border:3px solid #fff;border-radius:10px;box-shadow:0 0 0 2px var(--sign),0 8px 20px rgba(42,26,18,.3);overflow:hidden}
+.sign-top{display:flex}
+.sign-top>div{padding:8px 14px;display:grid;place-items:center}
+.sign-top>div+div{border-inline-start:2px solid rgba(255,255,255,.85)}
+.sign b{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sign span{font-size:11px;font-weight:600}
+.clock{display:flex;justify-content:space-around;gap:6px;padding:4px 10px 6px;border-top:2px solid rgba(255,255,255,.85)}
+.clock div{display:grid;justify-items:center;min-width:38px}
+.clock b{font-size:20px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;overflow-x:auto;gap:2px}
+.tab{flex:0 0 auto;border:0;background:none;font:inherit;font-weight:600;color:var(--muted);padding:12px 14px 10px;border-bottom:3px solid transparent;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--rust)}
+main .wrap{display:grid;gap:14px;padding-top:20px;padding-bottom:100px}
+h2{font-family:"Aref Ruqaa",serif;font-size:28px;margin:0;line-height:1.3}
+h3{font-size:13px;margin:0;color:var(--muted)}
+p{margin:0}
+.muted{color:var(--muted)}.small{font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px}
+.card.hi{border:1.5px solid var(--rust)}
+.card.me{border-inline-start:4px solid var(--sign)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0;padding-bottom:0}.row:first-child{padding-top:0}
+.grow{flex:1 1 140px;min-width:0}
+.name{font-weight:600}.qty{font-size:13px;color:var(--muted);display:block}
+.row.done .name{text-decoration:line-through;color:var(--muted)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--sign);margin:0;cursor:pointer}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;flex:0 0 auto}
+.who{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.who.none{color:var(--muted);font-weight:500}
+.btn{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:10px;padding:9px 18px;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-block;justify-self:start}
+.btn.go{background:var(--sign);color:#fff}
+.claim{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--sign);color:var(--sign);background:none;border-radius:999px;padding:4px 14px;cursor:pointer}
+.claim.off{border-color:var(--line);color:var(--muted)}
+.link{font:inherit;font-size:13px;border:0;background:none;color:var(--rust);cursor:pointer;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px 4px 6px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:end}
+label.f{display:grid;gap:2px}label.f span{font-size:12px;color:var(--muted);font-weight:600}
+input[type=text],select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.bar{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--rust)}
+.role{font-size:12px;font-weight:700;padding:2px 10px;border-radius:6px}
+.cook{background:var(--rust-soft);color:var(--rust)}.wash{background:var(--scrub-soft);color:var(--scrub)}
+.day{font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.menu{font-weight:700}
+.note{font-size:13px;color:var(--muted);background:var(--sunk);padding:10px 12px;border-radius:10px}
+.status{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.chip{background:var(--sunk);border-radius:999px;padding:2px 10px;font-size:13px}
+.chip.ok{background:var(--scrub-soft);color:var(--scrub)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="status" id="status" role="status" hidden></div>
+<script>
+/* ======== الإعداد: الصق هنا رابط تطبيق الويب من Apps Script ======== */
+var API = 'https://script.google.com/macros/s/AKfycbwZQ6jfmnUJdoi9qbPvk5qILvYtTsneqsfDrxJSUNvqLEhh71F3BpsUMp68apSG-A3l/exec';
+/* الرمز اللي يطلع مكتوب في صفحة الدخول. إذا غيّرت PASSCODE في Apps Script غيّره هنا بعد */
+var SHOWN_CODE = '2326';
+/* ==================================================================== */
+
+(function(){
+'use strict';
+var TRIP = {depart:'2026-12-23T07:00:00+03:00', end:'2026-12-26T20:00:00+03:00', tricount:'https://tricount.com/tMkFIeGJoMZLZGPwvY'};
+var PEOPLE = [
+  {id:'abdullah',name:'عبدالله',role:'القائد',car:'',gear:'',team:1,c:'#B5532B'},
+  {id:'suhail',name:'سهيل',role:'',car:'الغسالة',gear:'عزبة قهوة وشاهي، عزبة طبخ',team:1,c:'#3D6E8F'},
+  {id:'salem',name:'سالم',role:'',car:'اللقطز',gear:'عزبة قهوة وشاهي وطبخ',team:2,c:'#6F7A4C'},
+  {id:'abudahem',name:'أبو داحم',role:'',car:'',gear:'',team:2,c:'#7A4E7E'},
+  {id:'dawas',name:'الدواس',role:'',car:'الفشفش',gear:'ثلاجة',team:3,c:'#B8862B'},
+  {id:'abunasser',name:'أبو ناصر',role:'المصور',car:'',gear:'',team:3,c:'#A8475E'},
+  {id:'yazeed',name:'يزيد',role:'',car:'السييرا',gear:'عزبة قهوة وشاهي',team:4,c:'#2F7A6B'},
+  {id:'abufahad',name:'أبو فهد',role:'',car:'باتمان',gear:'عزبة شاهي بدون سكر',team:4,c:'#5A5F94'}
+];
+var SLOTS = [
+  ['الأربعاء 23 ديسمبر','غداء','1:30 م','مطعم على الطريق',0,0],
+  ['الأربعاء 23 ديسمبر','عشاء','8:00 م','برجر مشوي',1,4],
+  ['الخميس 24 ديسمبر','فطور','8:30 ص','فول، بيض، جبن، لبنة، خبز',2,3],
+  ['الخميس 24 ديسمبر','غداء','1:30 م','كبسة دجاج',3,1],
+  ['الخميس 24 ديسمبر','عشاء','8:00 م','مرقوق لحم',4,2],
+  ['الجمعة 25 ديسمبر','فطور','8:30 ص','كبدة، شكشوكة، خبز',3,2],
+  ['الجمعة 25 ديسمبر','غداء','1:30 م','مضغوط لحم',1,4],
+  ['الجمعة 25 ديسمبر','عشاء','8:00 م','مشاوي: أوصال، طاووق، كباب',2,3],
+  ['السبت 26 ديسمبر','فطور','8:30 ص','فطور تنظيف الثلاجة',4,1],
+  ['السبت 26 ديسمبر','غداء','1:30 م','مطعم بطريق الرجعة',0,0]
+];
+var CATS = [['meat','لحم ودجاج'],['food','أساسيات الطبخ'],['breakfast','فطور ونواشف'],['veg','خضار'],['samar','سمرة وحلا'],['coffee','قهوة وشاهي'],['water','مويه'],['general','لوازم عامة']];
+var TABS = [['home','الرئيسية'],['items','الأغراض'],['cook','الطبخ'],['team','الشباب']];
+
+var ls = {get:function(k,d){try{var v=localStorage.getItem('mj:'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}}, set:function(k,v){try{localStorage.setItem('mj:'+k,JSON.stringify(v));}catch(e){}}};
+var ui = {tab: ls.get('tab','home'), me: ls.get('me',''), code: ls.get('code',''), filter:'all', busy:false, pick:'', loginErr:''};
+var MOCK_CODE = '2326';
+var S = null, loadErr = '';
+
+/* ---------- helpers ---------- */
+function h(tag, props){
+  var el = document.createElement(tag);
+  for (var k in props || {}){ var v = props[k]; if (v == null || v === false) continue;
+    if (k === 'class') el.className = v; else if (k === 'checked') el.checked = !!v; else if (k === 'value') el.value = v;
+    else if (k.slice(0,2) === 'on') el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v); }
+  for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+  return el;
+}
+function add(el, c){ if (c == null || c === false) return; if (Array.isArray(c)) return c.forEach(function(x){ add(el,x); }); el.append(c instanceof Node ? c : document.createTextNode(String(c))); }
+function person(id){ return PEOPLE.filter(function(p){ return p.id === id; })[0]; }
+function byName(n){ return PEOPLE.filter(function(p){ return p.name === n; })[0]; }
+function av(p){ return h('span', {class:'av', style:'background:' + p.c, 'aria-hidden':'true'}, p.name.replace(/^أبو\s+/,'').replace(/^ال/,'').charAt(0)); }
+function team(n){ return PEOPLE.filter(function(p){ return p.team === n; }); }
+function teamNames(n){ return team(n).map(function(p){ return p.name; }).join(' و'); }
+function meName(){ var p = person(ui.me); return p ? p.name : ''; }
+function ago(ts){ var m = Math.max(1, Math.round((Date.now()-ts)/60000)); if (m < 60) return 'قبل ' + m + ' د'; var hr = Math.round(m/60); if (hr < 24) return 'قبل ' + hr + ' س'; return 'قبل ' + Math.round(hr/24) + ' يوم'; }
+var stTimer;
+function status(t, long){ var s = document.getElementById('status'); s.textContent = t; s.hidden = false; clearTimeout(stTimer); stTimer = setTimeout(function(){ s.hidden = true; }, long ? 5000 : 1800); }
+
+/* ---------- server ---------- */
+function mockState(){
+  var st = ls.get('mock', null);
+  if (st) return st;
+  var seed = [['meat','لحم بالعظم','9 كيلو'],['meat','دجاج','7 حبات'],['food','رز','5 كيلو'],['breakfast','بيض',''],['veg','بصل',''],['water','مويه شرب','3 كراتين'],['general','حطب',''],['general','فحم','']];
+  return {v:1, items: seed.map(function(r,i){ return {id:'i'+(i+1),cat:r[0],name:r[1],qty:r[2],who:'',done:false,by:''}; }), log:[]};
+}
+function mockPost(req){
+  var s = mockState(), it = s.items.filter(function(x){ return x.id === req.id; })[0], t = '';
+  if (req.op === 'add'){ s.items.push({id:'n'+Date.now(),cat:req.cat,name:req.name,qty:req.qty,who:'',done:false,by:req.who}); t = (req.who||'واحد') + ' أضاف ' + req.name; }
+  else if (!it) return {ok:false,error:'missing',state:s};
+  else if (req.op === 'claim'){ if (it.who && it.who !== req.who) return {ok:false,error:'taken',state:s}; it.who = req.who; t = req.who + ' بيجيب ' + it.name; }
+  else if (req.op === 'unclaim'){ it.who = ''; t = req.who + ' شال اسمه من ' + it.name; }
+  else if (req.op === 'done'){ it.done = req.done; if (it.done) t = 'انشرى: ' + it.name; }
+  else if (req.op === 'remove'){ s.items = s.items.filter(function(x){ return x !== it; }); t = req.who + ' حذف ' + it.name; }
+  if (t) s.log.push({ts:Date.now(), who:req.who, text:t});
+  s.v++; ls.set('mock', s); return {ok:true, state:s};
+}
+function getState(code){
+  if (!API) return Promise.resolve(code === MOCK_CODE ? {ok:true, state:mockState()} : {ok:false, error:'code'});
+  return fetch(API + '?code=' + encodeURIComponent(code), {cache:'no-store'}).then(function(r){ return r.json(); });
+}
+function logout(msg){ ui.code = ''; ls.set('code', ''); S = null; ui.loginErr = msg || ''; render(); }
+function fetchState(){
+  if (!ui.code) return Promise.resolve();
+  return getState(ui.code).then(function(j){
+    if (!j.ok){ if (j.error === 'code' || j.error === 'locked') logout('الرمز تغيّر. اطلبه من عبدالله.'); return; }
+    if (!S || j.state.v !== S.v) { S = j.state; loadErr = ''; if (!editing()) render(); }
+  }).catch(function(){ if (!S){ loadErr = 'ما قدرنا نوصل للبيانات. تأكد من النت وحدّث الصفحة.'; render(); } });
+}
+function post(req){
+  req.who = meName(); req.code = ui.code;
+  ui.busy = true; status('يحفظ…', true);
+  var p = API ? fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(req)}).then(function(r){ return r.json(); })
+              : Promise.resolve(mockPost(req));
+  return p.then(function(j){
+    if (j.state) S = j.state;
+    if (j.error === 'code' || j.error === 'locked') return logout('الرمز تغيّر. اطلبه من عبدالله.');
+    if (j.ok) status('انحفظ ✓');
+    else status(j.error === 'taken' ? 'سبقك واحد وحجزه 😅' : j.error === 'busy' ? 'زحمة، جرّب بعد ثواني' : 'ما انحفظ، جرّب مرة ثانية', true);
+  }).catch(function(){ status('ما انحفظ، تأكد من النت', true); }).then(function(){ ui.busy = false; render(); });
+}
+function editing(){ var a = document.activeElement; return a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox'; }
+
+/* ---------- parts ---------- */
+function hero(){
+  var cd = h('div', {class:'clock', id:'clock'});
+  return h('header', {class:'hero'}, h('div', {class:'wrap'},
+    h('p', {class:'eyebrow'}, 'رحلة الشباب · شتاء 2026'),
+    h('h1', null, 'رحلة المجمعة'),
+    h('div', {class:'dates'}, 'الأربعاء 23 إلى السبت 26 ديسمبر'),
+    h('div', {class:'sign', role:'img', 'aria-label':'العد التنازلي للرحلة'},
+      h('div', {class:'sign-top'}, h('div', null, h('b', null, '↑')), h('div', null, h('b', null, 'المجمعة'), h('span', null, 'AL MAJMAAH')), h('div', null, h('b', {id:'cd-n'}), h('span', {id:'cd-u'}))),
+      cd)));
+}
+function tick(){
+  var d = new Date(TRIP.depart) - Date.now(), n = document.getElementById('cd-n'), u = document.getElementById('cd-u'), c = document.getElementById('clock');
+  if (!n) return;
+  if (d <= 0){ var done = Date.now() > new Date(TRIP.end); n.textContent = done ? '✓' : '🔥'; u.textContent = done ? 'وصلنا' : 'بدأت'; c.hidden = true; return; }
+  var days = Math.floor(d/864e5); n.textContent = days; u.textContent = days === 1 ? 'يوم' : days === 2 ? 'يومين' : 'أيام';
+  function pad(x){ return (x<10?'0':'') + x; }
+  c.textContent = '';
+  [[Math.floor(d%864e5/36e5),'ساعة'],[Math.floor(d%36e5/6e4),'دقيقة'],[Math.floor(d%6e4/1e3),'ثانية']].forEach(function(x){ c.append(h('div', null, h('b', null, pad(x[0])), h('span', null, x[1]))); });
+}
+function tabs(){
+  return h('nav', {class:'tabs'}, h('div', {class:'wrap', role:'tablist'}, TABS.map(function(t){
+    return h('button', {class:'tab', role:'tab', type:'button', 'aria-selected':String(ui.tab === t[0]), onclick:function(){ ui.tab = t[0]; ls.set('tab', t[0]); render(); }}, t[1]);
+  })));
+}
+function pickMe(){
+  return h('div', {class:'card me'}, h('h2', null, 'هلا والله، مين أنت؟'),
+    h('p', {class:'muted'}, 'اختر اسمك مرة وحدة، وجوالك بيتذكرك.'),
+    h('div', {class:'pills'}, PEOPLE.map(function(p){ return h('button', {class:'pill', type:'button', onclick:function(){ ui.me = p.id; ls.set('me', p.id); render(); }}, av(p), p.name); })));
+}
+function loginPage(){
+  var code = h('input', {type:'text', id:'code', inputmode:'numeric', autocomplete:'off', placeholder:'الرمز', maxlength:'20', style:'font-size:22px;text-align:center;letter-spacing:.3em'});
+  var err = h('p', {class:'warn', style:'color:var(--rust);font-weight:600', role:'alert'}, ui.loginErr);
+  var btn = h('button', {class:'btn go', type:'submit', style:'justify-self:stretch;font-size:16px;padding:12px'}, 'ادخل');
+  return h('form', {class:'card me', onsubmit:function(e){
+      e.preventDefault();
+      if (!ui.pick){ err.textContent = 'اختر اسمك أول'; return; }
+      var c = code.value.trim();
+      if (!c){ err.textContent = 'اكتب رمز الدخول'; code.focus(); return; }
+      btn.disabled = true; btn.textContent = 'لحظة…'; err.textContent = '';
+      getState(c).then(function(j){
+        if (j.ok){ ui.code = c; ls.set('code', c); ui.me = ui.pick; ls.set('me', ui.pick); ui.loginErr = ''; S = j.state; render(); window.scrollTo(0,0); return; }
+        err.textContent = j.error === 'locked' ? 'محاولات غلط كثير. جرّب بعد 10 دقايق.' : 'الرمز غلط. اطلبه من عبدالله.';
+        btn.disabled = false; btn.textContent = 'ادخل'; code.select();
+      }).catch(function(){ err.textContent = 'ما قدرنا نوصل. تأكد من النت.'; btn.disabled = false; btn.textContent = 'ادخل'; });
+    }},
+    h('h2', null, 'هلا والله 👋'),
+    h('p', {class:'muted'}, 'اختر اسمك، واكتب رمز الدخول اللي بالقروب.'),
+    h('div', {class:'pills'}, PEOPLE.map(function(p){
+      return h('button', {class:'pill', type:'button', 'aria-pressed':String(ui.pick === p.id), onclick:function(){ ui.pick = p.id; document.querySelectorAll('.pill').forEach(function(b){ b.setAttribute('aria-pressed', String(b === this)); }, this); err.textContent = ''; code.focus(); }}, av(p), p.name);
+    })),
+    h('label', {class:'f'}, h('span', null, 'رمز الدخول'), code),
+    err, btn,
+    h('p', {class:'note', style:'text-align:center;font-size:15px'}, 'رمز الدخول: ', h('b', {style:'font-size:20px;letter-spacing:.2em;color:var(--ink)'}, SHOWN_CODE)));
+}
+function whoChip(n){ if (!n) return h('span', {class:'who none'}, 'بدون مسؤول'); var p = byName(n); return h('span', {class:'who'}, p ? av(p) : null, n); }
+
+function homeTab(){
+  var out = [];
+  if (!ui.me) out.push(pickMe());
+  else {
+    var p = person(ui.me), mine = S ? S.items.filter(function(i){ return i.who === p.name; }) : [];
+    var duties = SLOTS.filter(function(s){ return s[4] === p.team || s[5] === p.team; });
+    out.push(h('div', {class:'card me'},
+      h('div', {class:'row'}, av(p), h('h2', {class:'grow'}, 'هلا ' + p.name), h('button', {class:'link', type:'button', onclick:function(){ ui.me = ''; ls.set('me',''); ui.pick = ''; logout(); }}, 'خروج')),
+      h('h3', null, 'اللي عليك تجيبه'),
+      mine.length ? h('div', {class:'pills'}, mine.map(function(i){ return h('span', {class:'chip' + (i.done ? ' ok' : '')}, (i.done ? '✓ ' : '') + i.name); }))
+                  : h('p', {class:'muted small'}, 'ما تكفلت بشي للحين. ', h('button', {class:'link', type:'button', onclick:function(){ ui.tab='items'; render(); }}, 'روح للأغراض')),
+      h('h3', null, 'مهامك في الطبخ'),
+      h('div', null, duties.map(function(s){ var c = s[4] === p.team; return h('div', {class:'row'}, h('span', {class:'role ' + (c ? 'cook' : 'wash')}, c ? 'تطبخ' : 'تغسل'), h('span', {class:'grow small'}, s[0] + ' · ' + s[1] + ' · ' + s[3])); }))));
+  }
+  if (S){
+    var all = S.items.length, done = S.items.filter(function(i){ return i.done; }).length, free = S.items.filter(function(i){ return !i.who; }).length;
+    out.push(h('div', {class:'card'}, h('h3', null, 'الأغراض'), h('p', null, done + ' من ' + all + ' انشرت · ' + free + ' بدون مسؤول'), h('div', {class:'bar'}, h('i', {style:'width:' + (all ? Math.round(done/all*100) : 0) + '%'}))));
+    var log = S.log.slice(-8).reverse();
+    if (log.length) out.push(h('div', {class:'card'}, h('h3', null, 'وش الجديد'), h('div', null, log.map(function(e){ var p = byName(e.who); return h('div', {class:'row'}, p ? av(p) : null, h('span', {class:'grow small'}, e.text), h('span', {class:'muted small'}, ago(e.ts))); }))));
+  }
+  out.push(h('div', {class:'card'}, h('h3', null, 'الحساب'), h('p', {class:'muted small'}, 'كل واحد يسجل اللي دفعه في Tricount.'), h('a', {class:'btn go', href:TRIP.tricount, target:'_blank', rel:'noopener'}, 'افتح Tricount')));
+  return out;
+}
+
+function itemRow(i){
+  var mine = ui.me && i.who === meName(), claim = null;
+  if (ui.me && !i.who) claim = h('button', {class:'claim', type:'button', disabled:ui.busy, onclick:function(){ post({op:'claim', id:i.id}); }}, 'عليّ');
+  else if (mine) claim = h('button', {class:'claim off', type:'button', disabled:ui.busy, onclick:function(){ post({op:'unclaim', id:i.id}); }}, 'شيلني');
+  return h('div', {class:'row' + (i.done ? ' done' : '')},
+    h('input', {type:'checkbox', checked:i.done, disabled:!ui.me || ui.busy, 'aria-label':'انشرى ' + i.name, onchange:function(e){ post({op:'done', id:i.id, done:e.target.checked}); }}),
+    h('span', {class:'grow'}, h('span', {class:'name'}, i.name), i.qty ? h('span', {class:'qty'}, i.qty) : null),
+    whoChip(i.who), claim,
+    ui.me && i.by && i.by === meName() ? h('button', {class:'link', type:'button', onclick:function(){ if (confirm('تحذف ' + i.name + '؟')) post({op:'remove', id:i.id}); }}, 'حذف') : null);
+}
+function itemsTab(){
+  var out = [h('h2', null, 'الأغراض'), h('p', {class:'muted'}, 'اضغط «عليّ» على اللي بتجيبه، وأشّر عليه إذا اشتريته. تذكرت شي ناقص؟ أضفه تحت.')];
+  if (!ui.me) { out.push(pickMe()); }
+  else {
+    var n = h('input', {type:'text', id:'n-name', placeholder:'وش الغرض؟', maxlength:'60'}), q = h('input', {type:'text', placeholder:'اختياري', maxlength:'40'});
+    var c = h('select', null, CATS.map(function(x){ return h('option', {value:x[0]}, x[1]); })); c.value = 'general';
+    out.push(h('form', {class:'card', onsubmit:function(e){ e.preventDefault(); var v = n.value.trim(); if (!v) return n.focus(); post({op:'add', name:v, qty:q.value.trim(), cat:c.value}); }},
+      h('h3', null, 'أضف غرض'),
+      h('div', {class:'form'}, h('label', {class:'f'}, h('span', null, 'الغرض'), n), h('label', {class:'f'}, h('span', null, 'الكمية'), q), h('label', {class:'f'}, h('span', null, 'القسم'), c)),
+      h('button', {class:'btn', type:'submit', disabled:ui.busy}, 'أضف للقائمة')));
+  }
+  var fs = h('select', {onchange:function(e){ ui.filter = e.target.value; render(); }},
+    [['all','كل الأغراض'],['free','بدون مسؤول'],['left','اللي باقي ما انشرى'],['mine','اللي عليّ']].map(function(o){ return h('option', {value:o[0]}, o[1]); }));
+  fs.value = ui.filter;
+  out.push(h('label', {class:'f'}, h('span', null, 'اعرض'), fs));
+  CATS.forEach(function(cat){
+    var list = S.items.filter(function(i){ return i.cat === cat[0]; }).filter(function(i){
+      return ui.filter === 'free' ? !i.who : ui.filter === 'left' ? !i.done : ui.filter === 'mine' ? (ui.me && i.who === meName()) : true; });
+    if (list.length) out.push(h('div', {class:'card'}, h('h3', null, cat[1]), h('div', null, list.map(itemRow))));
+  });
+  return out;
+}
+function cookTab(){
+  var out = [h('h2', null, 'جدول الطبخ والغسيل'), h('p', {class:'muted'}, 'كل ثنين يطبخون وجبتين ويغسلون وجبتين، وما أحد يغسل اللي طبخه.')], day = '', card;
+  SLOTS.forEach(function(s){
+    if (s[0] !== day){ day = s[0]; card = h('div', {class:'card'}, h('div', {class:'day'}, day)); out.push(card); }
+    card.append(h('div', {class:'row'}, h('span', {class:'grow'}, h('span', {class:'qty'}, s[1] + ' · ' + s[2]), h('span', {class:'menu'}, s[3])),
+      s[4] ? h('span', {class:'small'}, h('span', {class:'role cook'}, 'يطبخ'), ' ' + teamNames(s[4]) + '  ', h('span', {class:'role wash'}, 'يغسل'), ' ' + teamNames(s[5])) : h('span', {class:'muted small'}, 'على الكل')));
+  });
+  return out;
+}
+function teamTab(){
+  return [h('h2', null, 'الشباب'), h('div', {class:'card'}, PEOPLE.map(function(p){
+    return h('div', {class:'row'}, av(p), h('span', {class:'grow'}, h('span', {class:'name'}, p.name + (p.role ? ' · ' + p.role : '')), h('span', {class:'qty'}, (p.car ? 'سيارته: ' + p.car : 'بدون سيارة') + (p.gear ? ' · ' + p.gear : ''))), h('span', {class:'muted small'}, 'يطبخ مع ' + team(p.team).filter(function(x){ return x !== p; }).map(function(x){ return x.name; }).join('')));
+  }))];
+}
+
+function render(){
+  var app = document.getElementById('app'), y = window.scrollY;
+  app.textContent = '';
+  var body;
+  if (!ui.code || !person(ui.me)){
+    if (!ui.pick && person(ui.me)) ui.pick = ui.me;
+    body = [loginPage()];
+    app.append(hero(), h('main', null, h('div', {class:'wrap'}, body)));
+    tick(); return;
+  }
+  if (loadErr) body = [h('p', {class:'note'}, loadErr)];
+  else if (!S && (ui.tab === 'items' || ui.tab === 'home')) body = [h('p', {class:'note'}, 'يحمّل…')];
+  else body = ui.tab === 'items' ? itemsTab() : ui.tab === 'cook' ? cookTab() : ui.tab === 'team' ? teamTab() : homeTab();
+  if (!API) body.unshift(h('p', {class:'note'}, 'وضع تجربة: البيانات محفوظة في هذا الجهاز بس. حط رابط Apps Script في الكود عشان تشتغل للكل.'));
+  app.append(hero(), tabs(), h('main', null, h('div', {class:'wrap'}, body)));
+  tick(); window.scrollTo(0, y);
+}
+
+render(); fetchState();
+setInterval(tick, 1000);
+setInterval(function(){ if (!ui.busy && !document.hidden) fetchState(); }, 15000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) fetchState(); });
+})();
+</script>
+</body>
+</html>
