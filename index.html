@@ -462,7 +462,7 @@ function nowCard(){
 }
 function stats(){
   var done = S.items.filter(function(i){ return i.done; }).length, all = S.items.length, t = Date.now();
-  var meals = S.slots.filter(function(s){ return +s.cook > 0; }), left = meals.filter(function(s){ return slotTime(s) + H > t; }).length;
+  var meals = S.slots.filter(function(s){ return +s.cook > 0 || s.tbd; }), left = meals.filter(function(s){ return slotTime(s) + H > t; }).length;
   var A = S.account;
   return h('div', {class:'stats'},
     h('div', {class:'stat'}, h('span', {class:'k'}, 'الأغراض'), h('span', {class:'v'}, done, h('small', null, ' من ' + all)), h('div', {class:'bar'}, h('i', {style:'width:' + (all ? Math.round(done/all*100) : 0) + '%'}))),
@@ -508,7 +508,6 @@ function slotRow(s, curId){
   var body = h('div', {class:'slot-body'}, h('div', {class:'slot-top'}, h('strong', null, s.meal + ' · ' + timeLabel(s.time)), s.id === curId ? h('span', {class:'tag'}, 'الحين') : null));
   if (ui.edit){
     body.append(txt(s, 'menu', 'الطبخة'), h('div', {class:'edit-grid'}, txt(s, 'time', 'الوقت', 'time'), sel(s, 'cook', 'يطبخ', teamOpts(true)), sel(s, 'wash', 'يغسل', teamOpts(true))));
-    if (+s.cook && +s.cook === +s.wash) body.append(h('p', {class:'warn'}, 'نفس الشخصين يطبخون ويغسلون. غيّر واحد منهم.'));
   } else if (ui.editingSlot === s.id){
     var mi = h('input', {id:'dish-' + s.id, type:'text', value:s.menu});
     body.append(h('form', {class:'form', onsubmit:function(e){ e.preventDefault(); var v = mi.value.trim(); if (!v){ mi.focus(); return; } if (v !== s.menu) logAct('تغيّر ' + s.meal + ' ' + dayLabel(s.day) + ': ' + v); s.menu = v; ui.editingSlot = null; commit(); }},
@@ -522,6 +521,7 @@ function slotRow(s, curId){
     if (+s.cook) body.append(h('div', {class:'duty-inline'},
       h('span', {class:'duty-line'}, h('span', {class:'role cook'}, 'يطبخ'), pair(s.cook)),
       h('span', {class:'duty-line'}, h('span', {class:'role wash'}, 'يغسل'), pair(s.wash))));
+    else if (s.tbd) body.append(h('span', {class:'muted small'}, 'يطبخ ويغسل: يحدد لاحقاً'));
     else body.append(h('span', {class:'muted small'}, 'على الكل، ويتسجل في Tricount'));
   }
   row.append(body);
