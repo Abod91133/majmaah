@@ -556,7 +556,7 @@ function itemMatches(i){
 function itemRow(i){
   var row = h('div', {class:'item' + (i.done ? ' done' : '')},
     h('input', {type:'checkbox', id:'it-' + i.id, checked:i.done, disabled:!ui.canWrite, 'aria-label':'تم شراء ' + i.name,
-      onchange:function(e){ i.done = e.target.checked; if (i.done) logAct('انشرى: ' + i.name); commit(); }}));
+      onchange:function(e){ i.done = e.target.checked; if (i.done){ if (!i.who && ui.me && person(ui.me)) i.who = ui.me; logAct('انشرى: ' + i.name); } commit(); }}));
   if (ui.edit){
     row.append(h('div', {class:'edit-grid', style:'flex:1 1 200px;width:auto'}, txt(i, 'name', 'الغرض'), txt(i, 'qty', 'الكمية'), sel(i, 'who', 'مين يجيبه', whoOptions())),
       h('button', {class:'linkbtn', type:'button', onclick:function(){ S.items = S.items.filter(function(x){ return x.id !== i.id; }); commit(); }}, 'حذف'));
